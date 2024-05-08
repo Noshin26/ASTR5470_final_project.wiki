@@ -22,4 +22,40 @@ $\sigma$ = standard deviation, determining the spread or width of the absorption
 $f(x) = a\times e^{-\frac{(\lambda - \lambda_{o})^2}{2\sigma^2}}$
 
 
-where $\lambda$ = wavelengths at which the absorption is measured
+where $\lambda$ = wavelengths at which the absorption is measured.
+
+# Prior Distribution
+probability distribution that represents the initial beliefs or assumptions about the parameters of a model before observing any data.
+
+We assume uniform prior distribution for a, $\lambda_{o}$, and $\sigma$ following Modjaz et al. 2016. 
+
+Uniform Probability Distribution:
+
+$f(x|a, b) = \frac{1}{b - a}$
+
+x = parameter
+
+a = lower bound of the variable
+
+b = upper bound of the variable
+
+# Prior Choices following Modjaz et al. 2016:
+a: a number between 0-4
+
+$\lambda_{o}$ in terms of observed wavelength, $v_{o}$: Typical velocity range for absorption features in a high velocity core-collapse supernovae is 5,000-70,000km/s
+
+$\sigma$ in terms of observed wavelength, $v_{o}$: 0-20,000 km/s, where positive
+values refer to wider kernels. In Doppler broading, $\sigma_{\lambda} = \lambda_{s} \cdot \frac{\sigma_v}{c}$; $\lambda_{s}$ is the rest wavelength.
+
+# Likelihood Function
+Likelihood function tells how well the proposed parameters fit the observed data. Since we are fitting a Gaussian model to the absorption feature, the natural choice of the likelihood function would be the probability density function of a Gaussian distribution.  The likelihood function for a Gaussian distribution is:
+$L(\mu, \sigma^2) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi}\sigma} \exp\left(-\frac{(x_i - \mu)^2}{2\sigma^2}\right)$
+where $\mu$ is the mean, $\sigma^2$ is the variance, $x_{i}$ are the observational data. 
+
+# Posterior Distribution
+In the Metropolis-Hastings algorithm, after proposing new parameter values, we need to decide whether to accept or reject these proposed values. This decision is based on an acceptance ratio.
+$\textbf{acceptance ratio, $\alpha$:}$ determines whether to accept or reject the proposed $\theta'$. Acceptance ratio $\alpha$ is defined by,
+\begin{equation}
+    \alpha(\theta,\theta') = min(1,\frac{p(\theta'|D)\cdot q(\theta|\theta')}{p(\theta|D)\cdot q(\theta'|\theta)})
+\end{equation}
+where $p(\theta'|D)$ is the posterior probability of the current parameters given the data, $q(\theta'|D)$ is the posterior probability of the proposed parameters given the data, $q(\theta'|\theta)$ is the probability of proposing $\theta'$ given $\theta$ from the proposal distribution, and  $q(\theta|\theta')$ is the probability of proposing $\theta$ given $\theta'$ from the proposal distribution.
