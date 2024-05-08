@@ -54,7 +54,7 @@ where $\mu$ is the mean, $\sigma^2$ is the variance, $x_{i}$ are the observation
 
 # Posterior Distribution
 In the Metropolis-Hastings algorithm, after proposing new parameter values, we need to decide whether to accept or reject these proposed values. This decision is based on an acceptance ratio.
-$acceptance ratio, $\alpha$:$ determines whether to accept or reject the proposed $\theta'$. Acceptance ratio $\alpha$ is defined by,
+$\textbf{acceptance ratio, $\alpha$:}$ determines whether to accept or reject the proposed $\theta'$. Acceptance ratio $\alpha$ is defined by,
 \begin{equation}
     \alpha(\theta,\theta') = min(1,\frac{p(\theta'|D)\cdot q(\theta|\theta')}{p(\theta|D)\cdot q(\theta'|\theta)})
 \end{equation}
