@@ -40,11 +40,11 @@ a = lower bound of the variable
 b = upper bound of the variable
 
 # Prior Choices following Modjaz et al. 2016:
-a: a number between 0-4
+a: a number between 0-2
 
-$\lambda_{o}$ in terms of observed wavelength, $v_{o}$: Typical velocity range for absorption features in a high velocity core-collapse supernovae is 5,000-70,000km/s
+$\lambda_{o}$ in terms of observed wavelength, $v_{o}$: Typical velocity range for absorption features in a high velocity core-collapse supernovae is 5,000-60,000km/s
 
-$\sigma$ in terms of observed wavelength, $v_{o}$: 0-20,000 km/s, where positive
+$\sigma$ in terms of observed wavelength, $v_{o}$: 0-10,000 km/s, where positive
 values refer to wider kernels. In Doppler broading, $\sigma_{\lambda} = \lambda_{s} \cdot \frac{\sigma_v}{c}$; $\lambda_{s}$ is the rest wavelength.
 
 # Likelihood Function
