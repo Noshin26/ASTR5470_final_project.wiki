@@ -57,3 +57,12 @@ In the Metropolis-Hastings algorithm, after proposing new parameter values, we n
 acceptance ratio, $\alpha$: determines whether to accept or reject the proposed $\theta'$. Acceptance ratio $\alpha$ is defined by,
 $\alpha(\theta,\theta') = min(1,\frac{p(\theta'|D)\cdot q(\theta|\theta')}{p(\theta|D)\cdot q(\theta'|\theta)})$
 where $p(\theta'|D)$ is the posterior probability of the current parameters given the data, $q(\theta'|D)$ is the posterior probability of the proposed parameters given the data, $q(\theta'|\theta)$ is the probability of proposing $\theta'$ given $\theta$ from the proposal distribution, and  $q(\theta|\theta')$ is the probability of proposing $\theta$ given $\theta'$ from the proposal distribution.
+
+# Test Cases
+1. Chi-square value: to assess the goodness of a Gaussian fit to observed data. 
+2. LMFit Python Package: code results are compared with the results from LMfit. 
+3. Compared with results from Modjaz et. al. 2016: 
+
+# Comments
+My code is doing a terrible job right now. This problem is originally a downgraded version of the method described in Modjaz et al 2016 paper to calculate velocity of an absorption of SNe Ic-bl. The original method adopts a template-fitting approach in
+which we found the best fit between a convolved and blueshifted SN Ic template and the SN Ic-bl spectrum under consideration, at similar phases, for the wavelength region of the feature under consideration. However, for the purpose of learning MCMC from the scratch and time constraint, I just downgraded the problem to fit a Gaussian model to the absorption feature, which is not very good to mimic the line blending in very high velocity ejecta. Right now, Python library LMfit is doing a much better job than my code. 
