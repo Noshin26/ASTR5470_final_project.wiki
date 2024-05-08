@@ -53,9 +53,22 @@ $L(\mu, \sigma^2) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi}\sigma} \exp\left(-\frac
 where $\mu$ is the mean, $\sigma^2$ is the variance, $x_{i}$ are the observational data. 
 
 # Posterior Distribution
+## Metropolis-Hastings Algorithm: Acceptance Ratio
+
 In the Metropolis-Hastings algorithm, after proposing new parameter values, we need to decide whether to accept or reject these proposed values. This decision is based on an acceptance ratio.
-$\textbf{acceptance ratio, $\alpha$:}$ determines whether to accept or reject the proposed $\theta'$. Acceptance ratio $\alpha$ is defined by,
-\begin{equation}
-    \alpha(\theta,\theta') = min(1,\frac{p(\theta'|D)\cdot q(\theta|\theta')}{p(\theta|D)\cdot q(\theta'|\theta)})
-\end{equation}
-where $p(\theta'|D)$ is the posterior probability of the current parameters given the data, $q(\theta'|D)$ is the posterior probability of the proposed parameters given the data, $q(\theta'|\theta)$ is the probability of proposing $\theta'$ given $\theta$ from the proposal distribution, and  $q(\theta|\theta')$ is the probability of proposing $\theta$ given $\theta'$ from the proposal distribution.
+
+### Acceptance Ratio (\(\alpha\))
+
+The acceptance ratio, \(\alpha\), determines whether to accept or reject the proposed \(\theta'\). The acceptance ratio \(\alpha\) is defined by:
+
+\[
+\alpha(\theta, \theta') = \min \left(1, \frac{{p(\theta' \vert D) \cdot q(\theta \vert \theta')}}{{p(\theta \vert D) \cdot q(\theta' \vert \theta)}}\right)
+\]
+
+Where:
+- \( p(\theta' \vert D) \) is the posterior probability of the proposed parameters given the data,
+- \( q(\theta' \vert D) \) is the posterior probability of the proposed parameters given the data,
+- \( q(\theta' \vert \theta) \) is the probability of proposing \(\theta'\) given \(\theta\) from the proposal distribution, and
+- \( q(\theta \vert \theta') \) is the probability of proposing \(\theta\) given \(\theta'\) from the proposal distribution.
+
+This ratio determines whether the proposed parameter values should be accepted or rejected in the Metropolis-Hastings algorithm.
