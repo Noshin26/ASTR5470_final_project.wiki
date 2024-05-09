@@ -63,6 +63,7 @@ where $p(\theta'|D)$ is the posterior probability of the current parameters give
 2. LMFit Python Package: code results are compared with the results from LMfit. 
 3. Compared with results from Modjaz et. al. 2016: 
 ![Velocity of SN 2012ap](https://github.com/Noshin26/ASTR5470_final_project/blob/main/2012ap.png)
+4. Python Unittest to test key functions: python script gaussian_mcmc_fit_tests.py is available. 
 
 Uncertainty in Modjaz et al. 2016 comes from both the uncertainty from the MCMC and the uncertainty in the mean template of SNe Ic, thus the uncertainty is much larger than what we get from the code. I currently do not know how to do get the uncertainty in the mean template of SNe Ic, so the uncertainty comparisons are not valid. 
 
