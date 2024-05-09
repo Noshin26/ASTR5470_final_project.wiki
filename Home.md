@@ -63,6 +63,11 @@ where $p(\theta'|D)$ is the posterior probability of the current parameters give
 2. LMFit Python Package: code results are compared with the results from LMfit. 
 3. Compared with results from Modjaz et. al. 2016: 
 
+
+Uncertainty in Modjaz et al. 2016 comes from both the uncertainty from the MCMC and the uncertainty in the mean template of SNe Ic, thus the uncertainty is much larger than what we get from the code. I currently do not know how to do get the uncertainty in the mean template of SNe Ic, so the uncertainty comparisons are not valid. 
+
+Although the velocity measurements from my mcmc code and the LMfit are reasonable, they are systematically higher than the velocity measurements in the paper. I think this is happening because we only consider Doppler broadening here. 
+
 # Comments
 My code is doing a terrible job right now. This problem is originally a downgraded version of the method described in Modjaz et al 2016 paper to calculate velocity of an absorption of SNe Ic-bl. The original method adopts a template-fitting approach in
 which we found the best fit between a convolved and blueshifted SN Ic template and the SN Ic-bl spectrum under consideration, at similar phases, for the wavelength region of the feature under consideration. However, for the purpose of learning MCMC from the scratch and time constraint, I just downgraded the problem to fit a Gaussian model to the absorption feature, which is not very good to mimic the line blending in very high velocity ejecta. Right now, Python library LMfit is doing a much better job than my code. 
